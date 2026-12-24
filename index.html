@@ -1,292 +1,1255 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Prudhvi Gajarao | Customer Support Portfolio</title>
+<meta name="description" content="Prudhvi Gajarao - Customer Support, SaaS Product Operations and Technical Support Portfolio">
+<title>Prudhvi Gajarao | Professional Portfolio</title>
 
 <style>
+/* =========================
+   1. GLOBAL DESIGN
+========================= */
+
+:root {
+  --black: #101010;
+  --dark: #1c1c1c;
+  --charcoal: #303030;
+  --white: #ffffff;
+  --silver: #c8c8c8;
+  --light: #f4f4f2;
+  --grey: #777777;
+  --border: #dededb;
+  --shadow: 0 15px 45px rgba(0,0,0,.07);
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #253247;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--light);
+  color: var(--black);
   line-height: 1.7;
+  overflow-x: hidden;
 }
 
-header {
-  background: #14253d;
-  color: white;
-  padding: 55px 8%;
-  text-align: center;
-}
-
-header h1 {
-  font-size: 38px;
-  margin-bottom: 10px;
-}
-
-header p {
-  color: #d5dfeb;
-}
-
-nav {
-  background: #203650;
-  padding: 15px;
-  text-align: center;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 0 12px;
-}
-
-section {
-  max-width: 950px;
-  margin: 25px auto;
-  padding: 30px;
-  background: white;
-  border-radius: 12px;
-}
-
-h2 {
-  color: #14253d;
-  margin-bottom: 15px;
-}
-
-ul {
-  padding-left: 22px;
-}
-
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.skills span {
-  background: #e7eef8;
-  padding: 8px 14px;
-  border-radius: 20px;
-}
-
-footer {
-  background: #14253d;
-  color: white;
-  text-align: center;
-  padding: 25px;
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
 }
 
 a {
-  color: #1769aa;
+  color: inherit;
+  text-decoration: none;
 }
 
-@media(max-width:600px) {
-  header h1 { font-size: 28px; }
-  nav a { display: inline-block; margin: 5px; }
-  section { margin: 15px; padding: 22px; }
+section {
+  padding: 75px 0;
+}
+
+.section-label {
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--grey);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+}
+
+.section-description {
+  color: var(--grey);
+  max-width: 650px;
+  margin-bottom: 30px;
+}
+
+.divider {
+  width: 55px;
+  height: 3px;
+  background: var(--black);
+  margin: 18px 0 25px;
+}
+
+/* =========================
+   2. NAVIGATION
+========================= */
+
+header {
+  background: rgba(15,15,15,.96);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  color: var(--silver);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: #cccccc;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.menu-toggle {
+  display: none;
+  color: white;
+  background: transparent;
+  border: 1px solid #555;
+  padding: 8px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* =========================
+   3. HERO SECTION
+========================= */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    radial-gradient(circle at 85% 15%, #444444 0%, transparent 28%),
+    linear-gradient(130deg, #080808, #252525, #383838);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 55px 55px;
+  opacity: .25;
+  animation: gridMove 25s linear infinite;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+}
+
+.hero-tag {
+  display: inline-block;
+  border: 1px solid #777;
+  color: #dddddd;
+  padding: 8px 17px;
+  border-radius: 30px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 85px);
+  line-height: 1.1;
+  letter-spacing: -4px;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #bdbdbd;
+}
+
+.hero h2 {
+  font-size: clamp(18px, 3vw, 25px);
+  color: #cccccc;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 700px;
+  color: #bcbcbc;
+  font-size: 16px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.btn {
+  padding: 13px 25px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-block;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: white;
+  color: black;
+}
+
+.btn-primary:hover {
+  background: #cccccc;
+  transform: translateY(-4px);
+}
+
+.btn-outline {
+  border: 1px solid #888;
+  color: white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: black;
+}
+
+/* =========================
+   4. ABOUT SECTION
+========================= */
+
+.about-card {
+  background: white;
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.about-card p {
+  color: #555;
+  margin-bottom: 17px;
+}
+
+.strength-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.strength {
+  padding: 20px;
+  background: #f0f0ee;
+  border-radius: 8px;
+  border: 1px solid #e2e2df;
+  transition: .3s;
+}
+
+.strength:hover {
+  transform: translateY(-5px);
+  background: #e6e6e4;
+}
+
+.strength h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.strength p {
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =========================
+   5. EXPERIENCE TIMELINE
+========================= */
+
+.experience-box {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.timeline {
+  border-left: 2px solid #cccccc;
+  padding-left: 30px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 5px;
+  height: 13px;
+  width: 13px;
+  background: black;
+  border-radius: 50%;
+}
+
+.timeline h3 {
+  font-size: 23px;
+}
+
+.timeline .company {
+  color: var(--grey);
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.timeline .date {
+  color: #777;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.responsibility-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+
+.responsibility h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.bullet-list {
+  list-style: none;
+}
+
+.bullet-list li {
+  position: relative;
+  padding-left: 20px;
+  color: #626262;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.bullet-list li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  background: #555;
+  position: absolute;
+  left: 0;
+  top: 9px;
+  border-radius: 2px;
+}
+
+/* =========================
+   6. SKILLS
+========================= */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: white;
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.skill-card h3 {
+  margin-bottom: 18px;
+  font-size: 17px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.skill-tags span {
+  background: #eeeeec;
+  border: 1px solid #ddddda;
+  padding: 7px 12px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* =========================
+   7. PROJECTS
+========================= */
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 28px;
+  transition: .35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card::after {
+  content: "";
+  height: 3px;
+  width: 0;
+  background: black;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transition: .4s;
+}
+
+.project-card:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow);
+}
+
+.project-card:hover::after {
+  width: 100%;
+}
+
+.project-number {
+  font-size: 12px;
+  color: #888;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.project-card h3 {
+  font-size: 19px;
+  margin: 12px 0;
+  line-height: 1.4;
+}
+
+.project-card p {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 17px;
+}
+
+/* =========================
+   8. TOOLS
+========================= */
+
+.tools-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 30px;
+}
+
+.tool {
+  padding: 10px 17px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #333;
+  transition: .3s;
+}
+
+.tool:hover {
+  background: #222;
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* =========================
+   9. CONTACT
+========================= */
+
+.contact-section {
+  background: linear-gradient(130deg, #111, #303030);
+  color: white;
+  padding: 65px 40px;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.contact-section h2 {
+  font-size: 35px;
+  line-height: 1.2;
+}
+
+.contact-section p {
+  color: #bdbdbd;
+  margin-top: 15px;
+}
+
+.contact-details {
+  display: grid;
+  gap: 15px;
+}
+
+.contact-details div {
+  color: #ddd;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.contact-details strong {
+  display: inline-block;
+  min-width: 80px;
+  color: #aaa;
+}
+
+.contact-details a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* =========================
+   10. FOOTER
+========================= */
+
+footer {
+  background: #101010;
+  color: #999;
+  text-align: center;
+  padding: 25px;
+  font-size: 13px;
+}
+
+/* =========================
+   11. ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gridMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(55px); }
+}
+
+.hero-content > * {
+  animation: fadeUp .9s ease both;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: .1s; }
+.hero-content > *:nth-child(2) { animation-delay: .2s; }
+.hero-content > *:nth-child(3) { animation-delay: .3s; }
+.hero-content > *:nth-child(4) { animation-delay: .4s; }
+.hero-content > *:nth-child(5) { animation-delay: .5s; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================
+   12. RESPONSIVE DESIGN
+========================= */
+
+@media(max-width: 800px) {
+  .strength-grid,
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+}
+
+@media(max-width: 650px) {
+  section {
+    padding: 50px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .navbar {
+    position: relative;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #111;
+    padding: 20px;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 580px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .about-card,
+  .experience-box {
+    padding: 23px;
+  }
+
+  .strength-grid,
+  .responsibility-grid,
+  .skills-grid,
+  .projects-grid,
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-section {
+    padding: 30px 22px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- NAVIGATION -->
+
 <header>
-  <h1>Prudhvi Gajarao</h1>
-  <p>Customer Support | SaaS Product Support | Technical Operations</p>
-  <p>4+ Years of Professional Experience</p>
+  <div class="container navbar">
+
+    <a href="#home" class="logo">PRUDHVI<span>.</span></a>
+
+    <button class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="navLinks"
+      onclick="toggleMenu()">
+      MENU
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </div>
 </header>
 
-<nav>
-  <a href="#about">About</a>
-  <a href="#experience">Experience</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="#contact">Contact</a>
-</nav>
+<!-- HERO SECTION -->
 
-<section id="about">
-  <h2>About Me</h2>
-  <p>
-    I am a Customer Support Executive with 4+ years of experience in the automotive technology and SaaS industry, specializing in customer support, technical troubleshooting, product operations, and client implementation.
+<section class="hero" id="home">
 
-Currently working as a Customer Support & Product Operations at Autozilla Solutions Pvt. Ltd., I work across customer support, product coordination, implementation, and business operations to ensure smooth product adoption and customer satisfaction.
-  </p>
-  <br></br>
-<br>    
-<h3>My key areas of experience include:</h3>
-</br>
-  <ul>
-<li> Customer Support & Team Leadership: Managing customer queries, handling escalations, resolving technical issues, and supporting day-to-day support operations.</li>
+  <div class="container hero-content">
 
-<li> Technical & Product Support: Troubleshooting POS application issues, understanding business workflows, identifying product gaps, and coordinating with development teams for resolutions.</li>
+    <div class="hero-tag">
+      CUSTOMER SUPPORT · SAAS · PRODUCT OPERATIONS
+    </div>
 
-<li> Product Operations: Working closely with development and product teams on feature requirements, product improvements, testing, release coordination, and customer feedback.</li>
-  
-<li> Client Implementation & Onboarding: Coordinating client onboarding, product configuration, implementation activities, and ensuring smooth adoption of POS and digital ordering solutions.</li>
+    <h1>
+      Prudhvi<br>
+      <span>Gajarao.</span>
+    </h1>
 
-<li> Product Demonstrations & Training: Conducting product demos, customer training sessions, and internal knowledge-sharing sessions.</li>
+    <h2>
+      Customer Support & Product Operations Professional
+    </h2>
 
-<li> Business Development Support: Supporting sales opportunities through product demonstrations, customer engagement, field visits, and solution discussions.</li>
-  </ul>
-<br>
-  <p>I have hands-on experience working with SaaS-based POS solutions, inventory management, billing, digital ordering, WhatsApp integrations, and automotive spare-parts business workflows.</p>
-</br>
-<br>
-  <p>I believe in combining technical understanding, customer relationship management, and operational execution to solve business problems and improve customer experience.</p>
-</br>  
-</p>
-</section>
+    <p>
+      4+ years of experience in SaaS customer support,
+      technical troubleshooting, product operations,
+      client implementation and business process improvement.
+    </p>
 
-<section id="experience">
-  <h2>Work Experience</h2>
-  <h3>Autozilla Solutions Pvt. Ltd.</h3>
-  <p>Customer Support Executive | May 2022 – Present</p>
-  <ul>
-    <li>1. Customer Support & Team Management: 
-* Leading customer support activities and coordinating issue resolution.
-* Handling escalations and complex technical queries.
-* Supporting team training and knowledge sharing.
-* Improving customer communication and support processes.</li>
-    <li>2. Product Operations & Technical Support:
-* Coordinating with development teams for bug fixes and feature enhancements.
-* Supporting manual testing and product validation.
-* Preparing product documentation and release communications.
-* Identifying product gaps through customer feedback.</li>
-    <li>3. Client Implementation & ERP Integration:
-* Managing client onboarding and product demonstrations.
-* Coordinating POS and digital ordering implementations.
-* Discussing ERP integration requirements with client technical teams.</li>
-    <li>4. Training & Business Development:
-* Conducting customer and internal product training.
-* Supporting sales teams with product demos and technical explanations.
-* Participating in field visits and customer engagement.</li>
-    <li>5. Automotive SaaS & Digital Operations:
-* Working with inventory, billing, purchase, sales, and reporting modules.
-* Supporting Smart Inward and Cash Flow functionalities.
-* Supporting eShop operations, order processing, and payment-related queries.
-* Coordinating WhatsApp-based customer communication workflows.</li>
-  
-  </ul>
-</section>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">
+        EXPLORE MY WORK →
+      </a>
 
-<section id="skills">
-  <h2>Technical Skills</h2>
-  <div class="skills">
-    <span>Customer Support</span>
-    <span>SaaS Support</span>
-    <span>Troubleshooting</span>
-    <span>Zoho Desk</span>
-    <span>Zoho CRM</span>
-    <span>WATI</span>
-    <span>Grafana</span>
-    <span>Magento</span>
-    <span>Manual Testing</span>
-    <span>Troubleshooting</span>
-    <span>Product Operations</span>
+      <a href="#contact" class="btn btn-outline">
+        CONTACT ME
+      </a>
+    </div>
+
   </div>
+
 </section>
 
-<section id="projects">
-  <h2>Practical Experience</h2>
-  <h3>Automotive SaaS Applications</h3>
-  <ul>
-    <li>SaaS POS Implementation & Customer Onboarding
-    Project description:
-    Worked on the implementation and customer onboarding of Sparix POS, a cloud-based solution designed for automobile spare parts retailers and distributors.
-    
-      Key responsibilities:
-      * Conducted product demonstrations for potential customers.
-      * Managed customer account setup and configuration.
-      * Provided training on billing, inventory and order management.
-      * Assisted customers with data migration and Excel uploads.
-      * Coordinated technical issues with the development team.
-      * Prepared product documentation and training materials.
-      * Supported customers through phone, email and WhatsApp.
-    </li>
-    <li>AI-Based Smart Inward Implementation
-    Project description:
-    Contributed to the implementation and improvement of an AI-powered Smart Inward module that automates purchase invoice data extraction and inventory inwarding.
+<main class="container">
 
-      Key contributions:
-      * Supported customers during AI Inward trials.
-      * Validated extracted invoice information against original invoices.
-      * Identified data extraction and stock valuation issues.
-      * Collected customer feedback and communicated requirements to developers.
-      * Assisted with validation rules for invoice dates, quantities and duplicate invoices.
-      * Supported integration workflows with accounting software such as Tally, Busy and Wings.
+<!-- ABOUT -->
 
-      Achievements:
-      * Supported AI Inward implementation across multiple customer accounts.
-      * Observed approximately 80% invoice extraction accuracy during trials.
-      * Contributed to identifying usability and data validation improvements.
-    </li>
-    <li>WhatsApp Business Integration & Automation
-    Project description:
-    Managed customer onboarding and implementation activities for WhatsApp Business integration, enabling businesses to manage customer enquiries and order-related communication digitally.
-    
-    Key contributions:
-    * Coordinated WhatsApp Business API onboarding.
-    * Assisted customers with Meta Business account setup.
-    * Managed OTP verification and number registration processes.
-    * Prepared onboarding documentation and customer instructions.
-    * Coordinated message template approvals.
-    * Identified automation requirements for collecting vehicle registration and chassis information.
-    * Reported and followed up on order cancellation and enquiry-related issues.
-    * Coordinated resolution of automated acknowledgement issues.
-    </li>
-    <li>Payment Gateway & eCommerce Implementation Support
-    Project description:
-    Coordinated customer payment gateway integration requirements for eCommerce and digital ordering platforms.
-    
-     Key contributions:
-     * Coordinated HDFC payment gateway integration discussions.
-     * Collected website and business requirements.
-     * Followed up with customers, internal teams and payment gateway representatives.
-     * Supported payment-related customer enquiries.
-     * Assisted customers with online payment and refund-related issues.
-     * Coordinated website configuration requirements.
-    </li>
-    <li>Product Testing & UI/UX Improvements
-    Project description:
-    Contributed to improving SaaS product usability by identifying functional issues, validating workflows and sharing customer-driven requirements with development teams.
-    
-    Key contributions:
-    * Performed manual testing of application workflows.
-    * Reported bugs and functional issues.
-    * Validated inventory and invoice-related calculations.
-    * Identified customer search and registration usability issues.
-    * Suggested improvements to customer creation workflows.
-    * Provided requirements for improving product filters and ordering workflows.
-    * Followed up with developers on issue resolution.
-    * Communicated product changes to customers.  
-    </li>
-  </ul>
+<section id="about" class="reveal">
+
+  <div class="section-label">01 / INTRODUCTION</div>
+
+  <h2 class="section-title">About Me</h2>
+
+  <div class="divider"></div>
+
+  <div class="about-card">
+
+    <p>
+      I am a customer-focused SaaS support professional
+      with experience in the automotive technology domain.
+      My work combines customer relationship management,
+      technical troubleshooting, client onboarding,
+      product demonstrations and development coordination.
+    </p>
+
+    <p>
+      At Autozilla Solutions Pvt. Ltd., I work across
+      customer support, product operations, implementation
+      and business operations to ensure smooth product
+      adoption and customer satisfaction.
+    </p>
+
+    <p>
+      I have hands-on experience with automotive POS,
+      inventory management, billing, digital ordering,
+      Smart Inward, WhatsApp integration and eCommerce
+      workflows.
+    </p>
+
+    <div class="strength-grid">
+
+      <div class="strength">
+        <h3>Customer Experience</h3>
+        <p>Customer relationship management, escalations
+        and issue resolution.</p>
+      </div>
+
+      <div class="strength">
+        <h3>Product Operations</h3>
+        <p>Product testing, requirements, development
+        coordination and improvements.</p>
+      </div>
+
+      <div class="strength">
+        <h3>Implementation</h3>
+        <p>Client onboarding, product demos and
+        customer training.</p>
+      </div>
+
+    </div>
+
+  </div>
+
 </section>
 
-<section id="contact">
-  <h2>Contact Me</h2>
-  <p>Location: Srikakulam, Andhra Pradesh</p>
-  <p>Email: prudhvi.gajarao@gmail.com</p>
-  <p>Mobile: +91-9398912782</p>
-  <p>
-    LinkedIn:
-    <a href="https://www.linkedin.com/in/prudhvi-gajarao-507b89269">My LinkedIn Profile</a>
+<!-- EXPERIENCE -->
+
+<section id="experience" class="reveal">
+
+  <div class="section-label">02 / CAREER</div>
+
+  <h2 class="section-title">Professional Experience</h2>
+
+  <div class="divider"></div>
+
+  <div class="experience-box">
+
+    <div class="timeline">
+
+      <h3>Team Lead – Customer Support</h3>
+
+      <p class="company">
+        Autozilla Solutions Pvt. Ltd.
+      </p>
+
+      <p class="date">
+        MAY 2022 – PRESENT
+      </p>
+
+      <div class="responsibility-grid">
+
+        <div class="responsibility">
+          <h4>Customer Support & Team Coordination</h4>
+
+          <ul class="bullet-list">
+            <li>Manage customer queries and technical escalations.</li>
+            <li>Coordinate issue resolution with internal teams.</li>
+            <li>Support team training and knowledge sharing.</li>
+            <li>Improve customer communication processes.</li>
+          </ul>
+        </div>
+
+        <div class="responsibility">
+          <h4>Product Operations & Testing</h4>
+
+          <ul class="bullet-list">
+            <li>Coordinate with developers on bugs and enhancements.</li>
+            <li>Perform manual testing and product validation.</li>
+            <li>Prepare product documentation and release updates.</li>
+            <li>Identify product gaps through customer feedback.</li>
+          </ul>
+        </div>
+
+        <div class="responsibility">
+          <h4>Client Implementation & Training</h4>
+
+          <ul class="bullet-list">
+            <li>Manage customer onboarding and configuration.</li>
+            <li>Conduct product demonstrations and training.</li>
+            <li>Coordinate POS and digital ordering implementations.</li>
+            <li>Discuss ERP integration requirements with clients.</li>
+          </ul>
+        </div>
+
+        <div class="responsibility">
+          <h4>Automotive SaaS Operations</h4>
+
+          <ul class="bullet-list">
+            <li>Support inventory, billing, purchase and sales workflows.</li>
+            <li>Work with Smart Inward and Cash Flow modules.</li>
+            <li>Support eCommerce orders and payment queries.</li>
+            <li>Coordinate WhatsApp communication workflows.</li>
+          </ul>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+
+  <div class="section-label">03 / EXPERTISE</div>
+
+  <h2 class="section-title">Skills & Expertise</h2>
+
+  <div class="divider"></div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <h3>Customer Support</h3>
+
+      <div class="skill-tags">
+        <span>Customer Support</span>
+        <span>SaaS Support</span>
+        <span>Troubleshooting</span>
+        <span>Escalation Handling</span>
+        <span>Customer Training</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Product Operations</h3>
+
+      <div class="skill-tags">
+        <span>Manual Testing</span>
+        <span>Product Operations</span>
+        <span>Requirement Gathering</span>
+        <span>UAT Support</span>
+        <span>Release Coordination</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <h3>Implementation</h3>
+
+      <div class="skill-tags">
+        <span>Client Onboarding</span>
+        <span>POS Implementation</span>
+        <span>ERP Coordination</span>
+        <span>Product Demonstrations</span>
+        <span>Documentation</span>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+
+  <div class="section-label">04 / SELECTED WORK</div>
+
+  <h2 class="section-title">Projects & Practical Experience</h2>
+
+  <div class="divider"></div>
+
+  <p class="section-description">
+    Practical experience in SaaS product implementation,
+    customer operations, technical support and digital solutions.
   </p>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-number">PROJECT 01</div>
+
+      <h3>Sparix POS Implementation</h3>
+
+      <p>
+        Supported the implementation and onboarding
+        of a cloud-based POS solution for automotive
+        spare-parts retailers and distributors.
+      </p>
+
+      <ul class="bullet-list">
+        <li>Conducted product demonstrations.</li>
+        <li>Managed customer account setup.</li>
+        <li>Trained users on billing and inventory.</li>
+        <li>Assisted with Excel uploads and migration.</li>
+        <li>Prepared product documentation.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">PROJECT 02</div>
+
+      <h3>AI-Based Smart Inward</h3>
+
+      <p>
+        Supported an AI-powered invoice extraction
+        and inventory inwarding solution.
+      </p>
+
+      <ul class="bullet-list">
+        <li>Validated extracted invoice information.</li>
+        <li>Identified extraction and valuation issues.</li>
+        <li>Collected customer feedback.</li>
+        <li>Supported validation rule improvements.</li>
+        <li>Assisted with Tally, Busy and Wings workflows.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">PROJECT 03</div>
+
+      <h3>WhatsApp Business Integration</h3>
+
+      <p>
+        Coordinated customer onboarding and implementation
+        of WhatsApp Business communication workflows.
+      </p>
+
+      <ul class="bullet-list">
+        <li>Supported Meta Business account setup.</li>
+        <li>Coordinated OTP and number verification.</li>
+        <li>Prepared customer onboarding documentation.</li>
+        <li>Supported message template approvals.</li>
+        <li>Identified automation requirements.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">PROJECT 04</div>
+
+      <h3>Payment Gateway & eCommerce Support</h3>
+
+      <p>
+        Coordinated payment gateway requirements
+        and customer support for digital ordering platforms.
+      </p>
+
+      <ul class="bullet-list">
+        <li>Coordinated payment gateway discussions.</li>
+        <li>Collected website requirements.</li>
+        <li>Followed up with internal and external teams.</li>
+        <li>Supported payment and refund queries.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">PROJECT 05</div>
+
+      <h3>Product Testing & UI/UX Improvements</h3>
+
+      <p>
+        Contributed customer-driven feedback and
+        workflow validation to improve product usability.
+      </p>
+
+      <ul class="bullet-list">
+        <li>Performed manual testing.</li>
+        <li>Reported functional issues.</li>
+        <li>Validated inventory and invoice workflows.</li>
+        <li>Identified customer search usability gaps.</li>
+        <li>Coordinated fixes with developers.</li>
+      </ul>
+    </div>
+
+    <div class="project-card">
+      <div class="project-number">PROJECT 06</div>
+
+      <h3>ERP Integration & Digital Ordering</h3>
+
+      <p>
+        Coordinated customer and technical discussions
+        for ERP and digital ordering integration.
+      </p>
+
+      <ul class="bullet-list">
+        <li>Discussed customer data requirements.</li>
+        <li>Coordinated sales order integration needs.</li>
+        <li>Discussed order status update workflows.</li>
+        <li>Translated business requirements into
+        implementation points.</li>
+      </ul>
+    </div>
+
+  </div>
+
 </section>
+
+<!-- TOOLS -->
+
+<section id="tools" class="reveal">
+
+  <div class="section-label">05 / TECHNOLOGY</div>
+
+  <h2 class="section-title">Tools & Platforms</h2>
+
+  <div class="divider"></div>
+
+  <div class="tools-container">
+    <span class="tool">Zoho Desk</span>
+    <span class="tool">Zoho CRM</span>
+    <span class="tool">Zoho Sprints</span>
+    <span class="tool">Grafana</span>
+    <span class="tool">WATI</span>
+    <span class="tool">Magento</span>
+    <span class="tool">Microsoft Excel</span>
+    <span class="tool">Google Workspace</span>
+    <span class="tool">OBS Studio</span>
+    <span class="tool">HROne</span>
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="reveal">
+
+  <div class="contact-section">
+
+    <div>
+      <div class="section-label" style="color:#aaa">
+        06 / GET IN TOUCH
+      </div>
+
+      <h2>Let's Build Something Meaningful.</h2>
+
+      <p>
+        Open to opportunities in Customer Support Leadership,
+        SaaS Product Operations, Technical Support and
+        Client Implementation.
+      </p>
+    </div>
+
+    <div class="contact-details">
+
+      <div>
+        <strong>Email</strong>
+        <a href="mailto:prudhvi.gajarao@gmail.com">
+          prudhvi.gajarao@gmail.com
+        </a>
+      </div>
+
+      <div>
+        <strong>Phone</strong>
+        <a href="tel:+919398912782">
+          +91 93989 12782
+        </a>
+      </div>
+
+      <div>
+        <strong>Location</strong>
+        Srikakulam, Andhra Pradesh
+      </div>
+
+      <div>
+        <strong>LinkedIn</strong>
+        <a href="https://www.linkedin.com/in/prudhvi-gajarao-507b89269"
+           target="_blank"
+           rel="noopener noreferrer">
+          View LinkedIn Profile ↗
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
 
 <footer>
-  <p>© 2026 Prudhvi Gajarao | Professional Portfolio</p>
+  <p>
+    © <span id="year"></span> Prudhvi Gajarao.
+    Professional Portfolio.
+  </p>
 </footer>
+
+<!-- JAVASCRIPT ANIMATIONS -->
+
+<script>
+
+// Mobile navigation
+
+function toggleMenu() {
+  const menu = document.getElementById("navLinks");
+  const button = document.querySelector(".menu-toggle");
+
+  const isOpen = menu.classList.toggle("open");
+
+  button.setAttribute("aria-expanded", String(isOpen));
+}
+
+// Close menu after selecting a section
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+    document.querySelector(".menu-toggle")
+      .setAttribute("aria-expanded", "false");
+  });
+});
+
+// Scroll reveal animation
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver((entries, observer) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("active");
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => {
+    observer.observe(element);
+  });
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("active");
+  });
+
+}
+
+// Automatic copyright year
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
-
-
-I need proper code with bold header and bullets
